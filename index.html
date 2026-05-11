@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nirapa Srilerd | Logistics Student & AI Enthusiast</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#e0f4ff,#f5fbff,#dff6ff);
+      color:#2c3e50;
+      overflow-x:hidden;
+    }
+
+    /* ===== Animated Background ===== */
+    body::before{
+      content:'';
+      position:fixed;
+      width:600px;
+      height:600px;
+      background:rgba(173,216,255,0.35);
+      border-radius:50%;
+      top:-200px;
+      right:-200px;
+      filter:blur(80px);
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:rgba(190,240,255,0.45);
+      border-radius:50%;
+      bottom:-180px;
+      left:-180px;
+      filter:blur(80px);
+      z-index:-1;
+    }
+
+    /* ===== Navbar ===== */
+    nav{
+      width:100%;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      backdrop-filter: blur(12px);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background:rgba(255,255,255,0.4);
+      border-bottom:1px solid rgba(255,255,255,0.4);
+    }
+
+    nav h2{
+      color:#2196f3;
+      font-weight:700;
+    }
+
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:#2c3e50;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#2196f3;
+    }
+
+    /* ===== Hero ===== */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:80px 10%;
+      gap:60px;
+      flex-wrap:wrap;
+    }
+
+    .hero-text{
+      flex:1;
+      min-width:300px;
+    }
+
+    .hero-text h1{
+      font-size:58px;
+      line-height:1.1;
+      margin-bottom:20px;
+      color:#2196f3;
+    }
+
+    .hero-text h3{
+      font-size:24px;
+      margin-bottom:25px;
+      color:#4a6fa5;
+    }
+
+    .hero-text p{
+      font-size:18px;
+      line-height:1.8;
+      color:#555;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:linear-gradient(135deg,#64b5f6,#90caf9);
+      color:white;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 10px 20px rgba(100,181,246,0.3);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+    }
+
+    /* ===== Profile ===== */
+    .profile-box{
+      position:relative;
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#bbdefb,#e3f2fd);
+      padding:12px;
+      box-shadow:0 15px 40px rgba(0,0,0,0.1);
+      animation:float 4s ease-in-out infinite;
+    }
+
+    .profile-box img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      border:8px solid white;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+      100%{transform:translateY(0);}
+    }
+
+    /* ===== Section ===== */
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:40px;
+      color:#2196f3;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#666;
+    }
+
+    /* ===== Accordion ===== */
+    .accordion{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      max-width:1000px;
+      margin:auto;
+    }
+
+    .accordion-item{
+      background:rgba(255,255,255,0.65);
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.05);
+      backdrop-filter:blur(12px);
+      transition:0.3s;
+    }
+
+    .accordion-header{
+      padding:22px 28px;
+      cursor:pointer;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:20px;
+      font-weight:600;
+      color:#1976d2;
+    }
+
+    .accordion-content{
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.5s ease;
+      padding:0 28px;
+    }
+
+    .accordion-content p,
+    .accordion-content li{
+      padding-bottom:15px;
+      line-height:1.8;
+      color:#555;
+    }
+
+    .accordion-item.active .accordion-content{
+      max-height:500px;
+      padding-bottom:20px;
+    }
+
+    /* ===== Skills ===== */
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .skill-card{
+      background:rgba(255,255,255,0.7);
+      padding:30px;
+      border-radius:24px;
+      text-align:center;
+      box-shadow:0 10px 20px rgba(0,0,0,0.05);
+      transition:0.3s;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-10px);
+    }
+
+    .skill-card h3{
+      color:#2196f3;
+      margin-bottom:15px;
+    }
+
+    /* ===== Footer ===== */
+    footer{
+      text-align:center;
+      padding:40px 10%;
+      background:rgba(255,255,255,0.5);
+      margin-top:60px;
+      backdrop-filter:blur(10px);
+    }
+
+    footer p{
+      color:#555;
+      margin:8px 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width:768px){
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:10px;
+      }
+
+      .profile-box{
+        width:260px;
+        height:260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav>
+    <h2>WAWA LOGISTICS AI</h2>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>Nirapa Srilerd</h1>
+
+      <h3>Logistics Student & AI Enthusiast</h3>
+
+      <p>
+        นักศึกษาโลจิสติกส์รุ่นใหม่ที่ผสานความคิดสร้างสรรค์
+        เทคโนโลยี AI และการวิเคราะห์ข้อมูล
+        เพื่อยกระดับประสิทธิภาพด้าน Supply Chain และ Transportation
+        ให้ก้าวสู่อนาคตอย่างชาญฉลาด
+      </p>
+
+      <a href="#about" class="btn">Explore My Profile</a>
+    </div>
+
+    <div class="profile-box">
+      <img src="Gemini_Generated_Image_jpv2z1jpv2z1jpv2.png" alt="Profile">
+    </div>
+
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Me</h2>
+      <p>Professional Logistics & AI Portfolio</p>
+    </div>
+
+    <div class="accordion">
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Career Goal
+          <span>+</span>
+        </div>
+
+        <div class="accordion-content">
+          <p>
+            มุ่งพัฒนาตัวเองสู่สายงานด้าน Logistics & Supply Chain Management
+            ที่ผสานการใช้ AI และ Data Technology
+            เพื่อเพิ่มประสิทธิภาพในการวางแผน
+            การขนส่ง และการจัดการข้อมูลในองค์กร
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          Education
+          <span>+</span>
+        </div>
+
+        <div class="accordion-content">
+          <p>
+            ปัจจุบันกำลังศึกษาระดับปริญญาตรี ชั้นปีที่ 3
+            คณะการโลจิสติกส์และการคมนาคมขนส่ง (LTM)
+            สถาบันการจัดการปัญญาภิวัฒน์ (PIM)
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <div class="accordion-header">
+          จุดเด่นของฉัน
+          <span>+</span>
+        </div>
+
+        <div class="accordion-content">
+          <ul>
+            <li>ผสมผสานความคิดสร้างสรรค์เข้ากับเทคโนโลยี</li>
+            <li>พัฒนาทักษะ AI เพื่อสร้างผลงานจริง</li>
+            <li>มีความสามารถด้านการวิเคราะห์และวางแผน</li>
+            <li>พร้อมเรียนรู้และพัฒนาตัวเองอย่างต่อเนื่อง</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section id="skills">
+
+    <div class="section-title">
+      <h2>Logistics Skills</h2>
+      <p>Professional Logistics Intelligence</p>
+    </div>
+
+    <div class="skills">
+
+      <div class="skill-card">
+        <h3>Transport Management</h3>
+        <p>การจัดการระบบขนส่งทั้ง 5 รูปแบบ</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Cost Analysis</h3>
+        <p>การคำนวณต้นทุนและวิเคราะห์ข้อมูลโลจิสติกส์</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Warehouse & Inventory</h3>
+        <p>การจัดการคลังสินค้าและสินค้าคงคลัง</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Supply Chain</h3>
+        <p>การวางแผนและประสานงาน Supply Chain</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>AI Technology</h3>
+        <p>ประยุกต์ใช้ AI และ Data Technology ในงานจริง</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Professional Reporting</h3>
+        <p>จัดทำเอกสาร รายงาน และ Dashboard อย่างมืออาชีพ</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact">
+
+    <div class="section-title">
+      <h2>Contact</h2>
+      <p>Let’s Connect Together</p>
+    </div>
+
+    <div class="accordion">
+
+      <div class="accordion-item active">
+        <div class="accordion-header">
+          Contact Information
+          <span>★</span>
+        </div>
+
+        <div class="accordion-content">
+          <p>📧 Email: Wawanira@example.com</p>
+          <p>📱 Phone: 062-XXX-XXXX</p>
+          <p>📍 Location: Bangkok / Nonthaburi</p>
+          <p>💼 LinkedIn: your-linkedin</p>
+          <p>💻 Portfolio / GitHub: your-link</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    <p>© 2026 Nirapa Srilerd</p>
+    <p>Logistics Student • AI Enthusiast • Future Supply Chain Innovator</p>
+  </footer>
+
+  <!-- ===== Script ===== -->
+  <script>
+
+    const accordionItems = document.querySelectorAll(".accordion-item");
+
+    accordionItems.forEach(item => {
+
+      const header = item.querySelector(".accordion-header");
+
+      header.addEventListener("click", () => {
+
+        item.classList.toggle("active");
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
